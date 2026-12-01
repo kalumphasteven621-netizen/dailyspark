@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DailySpark</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6420a8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--p:#6420a8;--d:#42106f;--gold:#ffd34d;--bg:#f5f1fa;--ink:#251b2e}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#e8dcf7,#eef7e8);font-family:system-ui,Arial,sans-serif;color:var(--ink)}
+.app{max-width:480px;margin:auto;background:#fff;min-height:100vh;padding-bottom:80px;box-shadow:0 4px 25px #0001}
+header{padding:19px;background:linear-gradient(120deg,var(--d),var(--p));color:white;display:flex;justify-content:space-between;align-items:center}
+header h1{margin:0;font-size:22px}header p{margin:3px 0 0;font-size:12px;opacity:.8}
+.hero{margin:14px;padding:23px 19px;border-radius:20px;background:linear-gradient(120deg,#6420a8,#9854ca);color:white}
+.hero h2{margin:0 0 8px}.hero p{margin:0;line-height:1.4}
+.grid{padding:0 14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:0;border-radius:17px;padding:16px 10px;color:white;min-height:125px;text-align:center;cursor:pointer;box-shadow:0 3px 8px #0001}.tile:active{transform:scale(.98)}
+.tile span{font-size:29px}.tile h3{font-size:15px;margin:7px 0 4px}.tile small{font-size:12px;opacity:.9}
+.purple{background:linear-gradient(135deg,#8d40c7,#5d159e)}.green{background:linear-gradient(135deg,#35b45a,#16853a)}.orange{background:linear-gradient(135deg,#ffb33b,#ef6900)}.blue{background:linear-gradient(135deg,#4c9af4,#185fc5)}.teal{background:linear-gradient(135deg,#27b7a0,#087b70)}.pink{background:linear-gradient(135deg,#ef5798,#bb2165)}.navy{background:linear-gradient(135deg,#3967ad,#163d78)}
+.panel{margin:15px;padding:19px;border-radius:18px;background:#f4eaff;border:1px solid #ead7fc}.panel h2{margin-top:0;color:var(--d)}
+.screen{display:none}.screen.active{display:block}.back{border:0;background:#e8dcf6;color:var(--d);padding:8px 13px;border-radius:10px;margin-bottom:12px}
+.btn{border:0;border-radius:12px;background:var(--p);color:white;padding:11px 16px;font-weight:700;cursor:pointer}.btn.alt{background:#e9def5;color:var(--d)}
+.ad{margin:14px;padding:13px;border:1px dashed #aaa;background:#fafafa;border-radius:12px;text-align:center;color:#777;font-size:12px}.ad b{display:block;font-size:11px;margin-bottom:3px;color:#555}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--d);display:flex;justify-content:space-around;padding:9px 3px;color:white}.bottom button{border:0;background:none;color:white;font-size:11px;display:flex;flex-direction:column;gap:3px;align-items:center}.bottom span{font-size:20px}.bottom .active{color:var(--gold)}
+.quizopt{display:block;width:100%;margin:9px 0;padding:12px;text-align:left;border:1px solid #dcc6f0;background:white;border-radius:12px;cursor:pointer}
+.quote{font-size:23px;font-weight:700;line-height:1.35}.muted{color:#6b6074;font-size:13px}
+</style>
+</head>
+<body><div class="app">
+<header><div><h1>✨ DailySpark</h1><p>Be inspired. Live better.</p></div><button style="border:0;background:transparent;color:white;font-size:23px" onclick="shareApp()">↗</button></header>
+<div id="installBanner" style="display:none;margin:12px;padding:12px;background:#f0e4ff;border-radius:14px;color:#42106f"><b>Install DailySpark</b><p style="margin:5px 0 10px;font-size:13px">Add it to your home screen for quick access.</p><button id="installBtn" class="btn">Install app</button></div>
+<div id="home" class="screen active">
+<div class="hero"><h2 id="greeting">Make today count!</h2><p>Daily inspiration, faith, laughter and learning.</p></div>
+<div class="grid">
+<button class="tile purple" onclick="openPage('quotes')"><span>💬</span><h3>Daily Quotes</h3><small>Motivation for today</small></button>
+<button class="tile green" onclick="openPage('bible')"><span>📖</span><h3>Bible Reflections</h3><small>Read and reflect</small></button>
+<button class="tile orange" onclick="openPage('jokes')"><span>😄</span><h3>Jokes</h3><small>Laugh and relax</small></button>
+<button class="tile blue" onclick="openPage('quiz')"><span>❓</span><h3>Daily Quiz</h3><small>Test your knowledge</small></button>
+<button class="tile teal" onclick="openPage('facts')"><span>💡</span><h3>Interesting Facts</h3><small>Learn something new</small></button>
+<button class="tile pink" onclick="openPage('challenge')"><span>🏆</span><h3>Daily Challenge</h3><small>Try your best</small></button>
+<button class="tile navy" onclick="openPage('favorites')"><span>⭐</span><h3>Favorites</h3><small>Your saved items</small></button>
+<button class="tile purple" onclick="openPage('about')"><span>ℹ️</span><h3>About</h3><small>About DailySpark</small></button>
+</div><div class="ad"><b>ADVERTISEMENT</b>Placeholder for an ad — no live ads connected yet.</div></div>
+<div id="quotes" class="screen"><div class="panel"><button class="back" onclick="openPage('home')">← Home</button><h2>Daily Quote</h2><p class="quote" id="quoteText">“With God, all things are possible.”</p><p><b id="quoteRef">Matthew 19:26</b></p><p id="quoteReflection">Do not lose hope. Keep moving forward with faith and courage.</p><button class="btn" onclick="saveQuote()">⭐ Save</button> <button class="btn alt" onclick="shareText(document.getElementById('quoteText').innerText+' — '+document.getElementById('quoteRef').innerText)">Share</button><button class="btn alt" onclick="nextQuote()">Next quote</button></div><div class="ad">ADVERTISEMENT</div></div>
+<div id="bible" class="screen"><div class="panel"><button class="back" onclick="openPage('home')">← Home</button><h2>Bible Reflection</h2><h3>Psalm 46:1</h3><p>“God is our refuge and strength, an ever-present help in trouble.”</p><p>When life feels difficult, remember that you do not have to face every challenge alone. Take a moment to pray and seek strength.</p><button class="btn" onclick="shareText('Psalm 46:1 — God is our refuge and strength, an ever-present help in trouble.')">Share</button></div></div>
+<div id="jokes" class="screen"><div class="panel"><button class="back" onclick="openPage('home')">← Home</button><h2>Smile for today 😄</h2><p id="jokeText">Why did the computer go to the doctor? Because it had a virus! 😂</p><button class="btn" onclick="nextJoke()">Another joke</button> <button class="btn alt" onclick="shareText(document.getElementById('jokeText').innerText)">Share</button></div></div>
+<div id="quiz" class="screen"><div class="panel"><button class="back" onclick="openPage('home')">← Home</button><h2>Daily Quiz</h2><p id="qtext"></p><div id="opts"></div><p id="result"></p><button class="btn alt" onclick="nextQuiz()">Next question</button></div></div>
+<div id="facts" class="screen"><div class="panel"><button class="back" onclick="openPage('home')">← Home</button><h2>Interesting Fact 💡</h2><p id="factText">Octopuses have three hearts. Two pump blood to the gills, while the third pumps it to the rest of the body.</p><button class="btn" onclick="nextFact()">Another fact</button><button class="btn alt" onclick="shareText(document.getElementById('factText').innerText)">Share</button></div></div>
+<div id="challenge" class="screen"><div class="panel"><button class="back" onclick="openPage('home')">← Home</button><h2>Daily Challenge 🏆</h2><p id="challengeText">Send a kind message to someone who may need encouragement today.</p><button class="btn" onclick="completeChallenge(this)">I did it!</button></div></div>
+<div id="favorites" class="screen"><div class="panel"><button class="back" onclick="openPage('home')">← Home</button><h2>⭐ Favorites</h2><div id="favList">Your saved quotes will appear here.</div></div></div>
+<div id="about" class="screen"><div class="panel"><button class="back" onclick="openPage('home')">← Home</button><h2>About DailySpark</h2><p>DailySpark brings daily inspiration, faith, laughter, learning and positive challenges into one place. Share encouragement and brighten someone's day.</p><p class="muted">Prototype 0.2</p></div></div>
+<nav class="bottom"><button class="active" onclick="openPage('home',this)"><span>⌂</span>Home</button><button onclick="openPage('quotes',this)"><span>☆</span>Quotes</button><button onclick="openPage('challenge',this)"><span>🏆</span>Challenge</button><button onclick="openPage('favorites',this)"><span>⭐</span>Saved</button></nav>
+</div>
+<script>
+const quotes=[['“With God, all things are possible.”','Matthew 19:26','Do not lose hope. Keep moving forward with faith and courage.'],['“The secret of getting ahead is getting started.”','Mark Twain','Begin with one small step. Progress is built one action at a time.'],['“Be strong and courageous. Do not be afraid.”','Joshua 1:9','Face today with courage. You are not walking alone.'],['“It always seems impossible until it is done.”','Nelson Mandela','Break a big goal into small steps and keep going.']];
+const jokes=['Why did the computer go to the doctor? Because it had a virus! 😂','Why was the math book sad? It had too many problems! 😄','What do you call a sleeping bull? A bulldozer! 🐂','Why did the bicycle fall over? It was two-tired! 🚲'];
+const facts=['Octopuses have three hearts. Two pump blood to the gills, while the third pumps it to the rest of the body.','Honey can remain edible for a very long time when stored properly.','A group of flamingos is sometimes called a flamboyance.','Bananas are botanically classified as berries, while strawberries are not.'];
+const challenges=['Send a kind message to someone who may need encouragement today.','Take five minutes to pray, meditate or sit quietly.','Learn one new thing and share it with a friend.','Thank someone who has helped you recently.'];
+const questions=[['Which planet is known as the Red Planet?',['Venus','Mars','Jupiter','Saturn'],1],['How many days are in a leap year?',['364','365','366','367'],2],['What is the largest ocean?',['Atlantic','Indian','Arctic','Pacific'],3],['Which animal is often called the king of the jungle?',['Elephant','Tiger','Lion','Leopard'],2],['How many sides does a hexagon have?',['Five','Six','Seven','Eight'],1]];
+let qi=0, qcount=0, quoteIndex=0;
+function openPage(id,nav){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');if(nav){document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('active'));nav.classList.add('active')}if(id==='favorites')renderFavs();window.scrollTo(0,0)}
+function shareText(t){if(navigator.share)navigator.share({title:'DailySpark',text:t}).catch(()=>{});else{alert(t+'\\n\\nYou can copy and share this text.')}}function shareApp(){shareText('DailySpark — Be inspired. Live better! Daily quotes, reflections, jokes, quizzes and more.')}
+function nextQuote(){quoteIndex=(quoteIndex+1)%quotes.length;showQuote()}function showQuote(){document.getElementById('quoteText').textContent=quotes[quoteIndex][0];document.getElementById('quoteRef').textContent=quotes[quoteIndex][1];document.getElementById('quoteReflection').textContent=quotes[quoteIndex][2]}
+function saveQuote(){let a=JSON.parse(localStorage.getItem('dsfavs')||'[]');let q=quotes[quoteIndex];if(!a.some(x=>x[0]===q[0]))a.push(q);localStorage.setItem('dsfavs',JSON.stringify(a));alert('Saved to Favorites!')}
+function renderFavs(){let a=JSON.parse(localStorage.getItem('dsfavs')||'[]');document.getElementById('favList').innerHTML=a.length?a.map(q=>'<div style="padding:10px;border-bottom:1px solid #ddd"><b>'+q[0]+'</b><br><small>'+q[1]+'</small><p>'+q[2]+'</p></div>').join(''):'Your saved quotes will appear here.'}
+function nextJoke(){let i=Math.floor(Math.random()*jokes.length);document.getElementById('jokeText').textContent=jokes[i]}
+function nextFact(){document.getElementById('factText').textContent=facts[Math.floor(Math.random()*facts.length)]}
+function nextChallenge(){document.getElementById('challengeText').textContent=challenges[Math.floor(Math.random()*challenges.length)]}
+function completeChallenge(b){b.textContent='Completed ✓';b.disabled=true}
+function showQuiz(){let q=questions[qi];document.getElementById('qtext').textContent=q[0];document.getElementById('opts').innerHTML=q[1].map((o,i)=>'<button class="quizopt" onclick="answer('+i+')">'+o+'</button>').join('');document.getElementById('result').textContent=''}
+function answer(i){let q=questions[qi];document.querySelectorAll('.quizopt').forEach(b=>b.disabled=true);let r=document.getElementById('result');if(i===q[2]){r.textContent='Correct! 🎉';qcount++}else r.textContent='Not quite. Correct answer: '+q[1][q[2]];r.style.color=i===q[2]?'green':'#a33'}
+function nextQuiz(){qi=(qi+1)%questions.length;showQuiz()}showQuiz();
+
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;document.getElementById('installBanner').style.display='block'});
+document.getElementById('installBtn')?.addEventListener('click',async()=>{if(!installPrompt){alert('Use Chrome menu ⋮ and choose Install app or Add to Home screen when available.');return;}installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;document.getElementById('installBanner').style.display='none'});
+if('serviceWorker' in navigator && location.protocol!=='file:'){navigator.serviceWorker.register('./sw.js').catch(console.error)}
+</script></body></html>
